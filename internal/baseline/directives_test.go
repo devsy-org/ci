@@ -300,24 +300,20 @@ func TestDirectiveErrors(t *testing.T) {
 		directiveTest
 	}{
 		{name: "missing guarded"},
-		{name: "positional argument", directiveTest: directiveTest{args: []string{"--guarded=", "extra"}}},
+		{name: "positional argument", args: []string{"--guarded=", "extra"}},
 		{
 			name: "malformed hunk",
-			directiveTest: directiveTest{
-				args: []string{guardFlag},
-				diff: "--- a/old.go\n+++ b/old.go\n@@ -1 +bogus @@\n+//nolint\n",
-			},
+			args: []string{guardFlag},
+			diff: "--- a/old.go\n+++ b/old.go\n@@ -1 +bogus @@\n+//nolint\n",
 		},
 		{
 			name: "truncated hunk",
-			directiveTest: directiveTest{
-				args: []string{guardFlag},
-				diff: "--- /dev/null\n+++ b/new.go\n@@ -0,0 +1,2 @@\n+//nolint\n",
-			},
+			args: []string{guardFlag},
+			diff: "--- /dev/null\n+++ b/new.go\n@@ -0,0 +1,2 @@\n+//nolint\n",
 		},
 		{
-			name:          "unexpected text",
-			directiveTest: directiveTest{args: []string{"--guarded="}, diff: "::warning::not a diff\n"},
+			name: "unexpected text",
+			args: []string{"--guarded="}, diff: "::warning::not a diff\n",
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
